@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>scr/al.jpeg
+  <meta charset="UTF-8">
+  <title>Туған күнге ақша жинау</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+    .photo {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 3px solid #2980b9;
+      margin-bottom: 15px;
+      animation: pop 0.8s ease-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+      max-width: 400px;
+    }
+    table, th, td {
+      border: 1px solid #2980b9;
+    }
+    th, td {
+      padding: 10px;
+    }
+    .total {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Алиханнын туған күнге ақша жинау</h1>
+  <img src="scr/al.jpeg" alt="Фото класса" class="photo">
+  <p>Kaspi нөмірі: <b>+7 705 991 0383</b></p>
+
+  <input type="text" id="name" placeholder="Атыңыз">
+  <input type="number" id="amount" placeholder="Сома (₸)">
+  <button onclick="addContribution()">Қосу</button>
+
+  <table id="contributionsTable">
+    <thead>
+      <tr><th>Аты</th><th>Сома (₸)</th></tr>
+    </thead>
+    <tbody></tbody>
+    <tfoot>
+      <tr><th class="total">Жиынтық</th><th class="total" id="totalAmount">0</th></tr>
+    </tfoot>
+  </table>
+
+  <script>
+    let total = 0;
+    function addContribution() {
+      const name = document.getElementById('name').value;
+      const amount = parseInt(document.getElementById('amount').value);
+      if(name && amount) {
+        const table = document.getElementById('contributionsTable').querySelector('tbody');
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${name}</td><td>${amount}</td>`;
+        table.appendChild(row);
+        total += amount;
+        document.getElementById('totalAmount').innerText = total;
+        document.getElementById('name').value = '';
+        document.getElementById('amount').value = '';
+      } else {
+        alert('Атынызбен канша салганынызды енгызыныз');
+      }
+    }
+  </script>
+</body>
+</html>
